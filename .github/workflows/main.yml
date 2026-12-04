@@ -1,0 +1,242 @@
+import
+ time
+import
+ random
+import
+ pyautogui
+class
+ 
+AutoClicker
+:
+
+    
+def
+ 
+__init__
+(
+self
+,
+ min_cps
+,
+ max_cps
+,
+ swing
+=
+True
+,
+ break_block
+=
+False
+,
+ block_hit_macro
+=
+None
+)
+:
+
+        self
+.
+min_cps 
+=
+ min_cps
+        self
+.
+max_cps 
+=
+ max_cps
+        self
+.
+swing 
+=
+ swing
+        self
+.
+break_block 
+=
+ break_block
+        self
+.
+block_hit_macro 
+=
+ block_hit_macro
+    
+def
+ 
+click
+(
+self
+)
+:
+
+        pyautogui
+.
+click
+(
+)
+
+    
+def
+ 
+swing
+(
+self
+)
+:
+
+        
+# Simulate a swing animation
+
+        
+pass
+
+    
+def
+ 
+break_block
+(
+self
+)
+:
+
+        
+# Simulate breaking a block
+
+        
+pass
+
+    
+def
+ 
+block_hit_macro
+(
+self
+)
+:
+
+        
+# Execute the block hit macro
+
+        
+pass
+
+    
+def
+ 
+run
+(
+self
+)
+:
+
+        
+while
+ 
+True
+:
+
+            cps 
+=
+ random
+.
+uniform
+(
+self
+.
+min_cps
+,
+ self
+.
+max_cps
+)
+
+            delay 
+=
+ 
+1.0
+ 
+/
+ cps
+            self
+.
+click
+(
+)
+
+            
+if
+ self
+.
+swing
+:
+
+                self
+.
+swing
+(
+)
+
+            
+if
+ self
+.
+break_block
+:
+
+                self
+.
+break_block
+(
+)
+
+            
+if
+ self
+.
+block_hit_macro
+:
+
+                self
+.
+block_hit_macro
+(
+)
+
+            time
+.
+sleep
+(
+delay
+)
+
+# Example usage
+
+autoclicker 
+=
+ AutoClicker
+(
+min_cps
+=
+1
+,
+ max_cps
+=
+20
+,
+ swing
+=
+True
+,
+ break_block
+=
+True
+,
+ block_hit_macro
+=
+None
+)
+
+autoclicker
+.
+run
+(
+)
