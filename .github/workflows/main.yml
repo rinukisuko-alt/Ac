@@ -1,242 +1,535 @@
-import
- time
-import
- random
-import
- pyautogui
+using
+ 
+System
+;
+
+using
+ 
+System
+.
+Threading
+;
+
+using
+ 
+System
+.
+Windows
+.
+Forms
+;
+
+namespace
+ 
+AutoClicker
+
+{
+
+    
+class
+ 
+Program
+
+    
+{
+
+        
+static
+ 
+void
+ 
+Main
+(
+string
+[
+]
+ args
+)
+
+        
+{
+
+            Console
+.
+WriteLine
+(
+"AutoClicker for mineman.club Minecraft PvP 1.7.10"
+)
+;
+
+            Console
+.
+WriteLine
+(
+"Enter the minimum CPS (clicks per second):"
+)
+;
+
+            
+double
+ minCps 
+=
+ 
+double
+.
+Parse
+(
+Console
+.
+ReadLine
+(
+)
+)
+;
+
+            Console
+.
+WriteLine
+(
+"Enter the maximum CPS (clicks per second):"
+)
+;
+
+            
+double
+ maxCps 
+=
+ 
+double
+.
+Parse
+(
+Console
+.
+ReadLine
+(
+)
+)
+;
+
+            Console
+.
+WriteLine
+(
+"Enable swing (true/false):"
+)
+;
+
+            
+bool
+ swing 
+=
+ 
+bool
+.
+Parse
+(
+Console
+.
+ReadLine
+(
+)
+)
+;
+
+            Console
+.
+WriteLine
+(
+"Enable break block (true/false):"
+)
+;
+
+            
+bool
+ breakBlock 
+=
+ 
+bool
+.
+Parse
+(
+Console
+.
+ReadLine
+(
+)
+)
+;
+
+            
+AutoClicker
+ autoclicker 
+=
+ 
+new
+ 
+AutoClicker
+(
+minCps
+,
+ maxCps
+,
+ swing
+,
+ breakBlock
+)
+;
+
+            autoclicker
+.
+Run
+(
+)
+;
+
+        
+}
+
+    
+}
+
+    
 class
  
 AutoClicker
-:
 
     
-def
- 
-__init__
-(
-self
-,
- min_cps
-,
- max_cps
-,
- swing
-=
-True
-,
- break_block
-=
-False
-,
- block_hit_macro
-=
-None
-)
-:
+{
 
-        self
+        
+private
+ 
+double
+ minCps
+;
+
+        
+private
+ 
+double
+ maxCps
+;
+
+        
+private
+ 
+bool
+ swing
+;
+
+        
+private
+ 
+bool
+ breakBlock
+;
+
+        
+public
+ 
+AutoClicker
+(
+double
+ minCps
+,
+ 
+double
+ maxCps
+,
+ 
+bool
+ swing
+,
+ 
+bool
+ breakBlock
+)
+
+        
+{
+
+            
+this
 .
-min_cps 
+minCps 
 =
- min_cps
-        self
+ minCps
+;
+
+            
+this
 .
-max_cps 
+maxCps 
 =
- max_cps
-        self
+ maxCps
+;
+
+            
+this
 .
 swing 
 =
  swing
-        self
+;
+
+            
+this
 .
-break_block 
+breakBlock 
 =
- break_block
-        self
-.
-block_hit_macro 
+ breakBlock
+;
+
+        
+}
+
+        
+public
+ 
+void
+ 
+Click
+(
+)
+
+        
+{
+
+            
+MouseEventArgs
+ e 
 =
- block_hit_macro
-    
-def
  
-click
+new
+ 
+MouseEventArgs
 (
-self
-)
-:
-
-        pyautogui
+MouseButtons
 .
-click
-(
-)
-
-    
-def
+Left
+,
  
-swing
-(
-self
-)
-:
-
-        
-# Simulate a swing animation
-
-        
-pass
-
-    
-def
+1
+,
  
-break_block
-(
-self
-)
-:
-
-        
-# Simulate breaking a block
-
-        
-pass
-
-    
-def
+0
+,
  
-block_hit_macro
-(
-self
-)
-:
-
-        
-# Execute the block hit macro
-
-        
-pass
-
-    
-def
+0
+,
  
-run
-(
-self
+0
 )
-:
+;
+
+            
+MouseEventHandler
+ handler 
+=
+ 
+(
+sender
+,
+ args
+)
+ 
+=>
+ 
+{
+ 
+}
+;
+
+            handler
+.
+Invoke
+(
+null
+,
+ e
+)
+;
 
         
+}
+
+        
+public
+ 
+void
+ 
+Swing
+(
+)
+
+        
+{
+
+            
+// Simulate a swing animation
+
+            
+// This might involve sending specific key presses or mouse movements
+
+        
+}
+
+        
+public
+ 
+void
+ 
+BreakBlock
+(
+)
+
+        
+{
+
+            
+// Simulate breaking a block
+
+            
+// This might involve sending specific key presses or mouse movements
+
+        
+}
+
+        
+public
+ 
+void
+ 
+Run
+(
+)
+
+        
+{
+
+            
+Random
+ random 
+=
+ 
+new
+ 
+Random
+(
+)
+;
+
+            
 while
  
-True
-:
+(
+true
+)
 
-            cps 
+            
+{
+
+                
+double
+ cps 
 =
  random
 .
-uniform
+NextDouble
 (
-self
-.
-min_cps
-,
- self
-.
-max_cps
 )
+ 
+*
+ 
+(
+maxCps 
+-
+ minCps
+)
+ 
++
+ minCps
+;
 
-            delay 
+                
+double
+ delay 
 =
  
 1.0
  
 /
  cps
-            self
-.
-click
+;
+
+                
+Click
 (
 )
+;
 
-            
+                
 if
- self
-.
+ 
+(
 swing
-:
+)
 
-                self
-.
-swing
+                
+{
+
+                    
+Swing
 (
 )
+;
+
+                
+}
+
+                
+if
+ 
+(
+breakBlock
+)
+
+                
+{
+
+                    
+BreakBlock
+(
+)
+;
+
+                
+}
+
+                Thread
+.
+Sleep
+(
+(
+int
+)
+(
+delay 
+*
+ 
+1000
+)
+)
+;
 
             
-if
- self
-.
-break_block
-:
+}
 
-                self
-.
-break_block
-(
-)
+        
+}
 
-            
-if
- self
-.
-block_hit_macro
-:
+    
+}
 
-                self
-.
-block_hit_macro
-(
-)
-
-            time
-.
-sleep
-(
-delay
-)
-
-# Example usage
-
-autoclicker 
-=
- AutoClicker
-(
-min_cps
-=
-1
-,
- max_cps
-=
-20
-,
- swing
-=
-True
-,
- break_block
-=
-True
-,
- block_hit_macro
-=
-None
-)
-
-autoclicker
-.
-run
-(
-)
+}
